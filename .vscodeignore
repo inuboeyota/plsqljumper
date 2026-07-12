@@ -1,0 +1,13 @@
+.vscode/**
+.claude/**
+.history/**
+main/src/**
+**/test
+**/*.map
+**/*.zip
+.gitignore
+.gitattributes
+**/tsconfig.json
+tslint.json
+plsql-language-custom/**
+todo.*

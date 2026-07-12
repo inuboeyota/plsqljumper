@@ -1,0 +1,7 @@
+*.vsix
+!release/*.vsix
+todo.*
+out
+node_modules
+.history
+.claude

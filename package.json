@@ -1,0 +1,151 @@
+{
+    "name": "plsqljumper",
+    "displayName": "PLSQLjumper",
+    "description": "PL/SQL language (Oracle) support",
+    "version": "1.0.0",
+    "publisher": "inuboeyota",
+    "engines": {
+        "vscode": "^1.32.3"
+    },
+    "icon": "images/plsql-language.png",
+    "categories": [
+        "Programming Languages"
+    ],
+    "keywords": [
+        "plsql",
+        "oracle",
+        "multi-root ready"
+    ],
+    "activationEvents": [
+        "onLanguage:plsql"
+    ],
+    "main": "./main/out/src/extension",
+    "contributes": {
+        "languages": [
+            {
+                "id": "plsql",
+                "aliases": [
+                    "PLSQL",
+                    "PL/SQL",
+                    "plsql"
+                ],
+                "extensions": [
+                    ".sql",
+                    ".ddl",
+                    ".dml",
+                    ".pkh",
+                    ".pks",
+                    ".pkb",
+                    ".pck",
+                    ".pls",
+                    ".plb",
+
+                    ".bdy",
+                    ".fnc",
+                    ".idx",
+                    ".mv",
+                    ".prc",
+                    ".prg",
+                    ".sch",
+                    ".seq",
+                    ".spc",
+                    ".syn",
+                    ".tab",
+                    ".tbl",
+                    ".tbp",
+                    ".tps",
+                    ".trg",
+                    ".typ",
+                    ".vw"
+                ],
+                "configuration": "./syntaxes/plsql.configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "plsql",
+                "scopeName": "source.plsql.oracle",
+                "path": "./syntaxes/plsql.tmLanguage"
+            }
+        ],
+        "configuration": {
+            "type": "object",
+            "title": "PL/SQL configuration",
+            "properties": {
+                "plsql-language.searchPaths": {
+                    "type": ["string", "array", "null"],
+                    "default": null,
+                    "markdownDescription": "Paths to search plsql files (default is to search in all workspaces) [read more](https://github.com/zabel-xyz/plsql-language/blob/master/README.md#define-search-paths)"
+                },
+                "plsql-language.synonym": {
+                    "type": "object",
+                    "properties": {
+                        "plsql-language.replace": {
+                            "type": "string",
+                            "default": null
+                        },
+                        "plsql-language.by": {
+                            "type": "string",
+                            "default": null
+                        }
+                    },
+                    "description": "Usage of synonmy for package name. To replace synonym by real package name when navigate. ('replace' could be a regular expression)"
+                },
+                "plsql-language.commentInSymbols": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Use comments between symbol and name (e.g. create or replace package /** **/ name)"
+                },
+                "plsql-language.snippets.enable": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable snippets"
+                },
+                "plsql-language.hover.enable": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable hover feature"
+                },
+                "plsql-language.signatureHelp.enable": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable signature help feature"
+                },
+                "plsql-language.completion.path": {
+                    "type": "string",
+                    "default": null,
+                    "description": "Specify the folder location where to find plsql.completion.json (null: no custom completion)"
+                },
+                "plsql-language.pldoc.enable": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable a special snippet for automatic documentation of procedures and functions"
+                },
+                "plsql-language.pldoc.path": {
+                    "type": "string",
+                    "default": null,
+                    "description": "Specify the folder location where to find pldoc.json (null: use the default file)"
+                },
+                "plsql-language.pldoc.author": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Define string to replace variable ${PLDOC_AUTHOR}"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile:main": "tsc -p ./main/tsconfig.json",
+        "compile": "npm run compile:main",
+        "compile:test": "tsc -p ./main/test/tsconfig.json",
+        "postinstall": "cd main && npm install"
+    },
+    "devDependencies": {
+        "typescript": "3.4.1",
+        "vscode": "1.1.33",
+        "mocha": "6.0.2",
+        "@types/node": "11.12.2",
+        "@types/mocha": "5.2.6"
+    }
+}

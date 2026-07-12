@@ -1,0 +1,227 @@
+{
+    "name": "PL/SQL (Oracle)",
+    "scopeName": "source.plsql.oracle",
+    "fileTypes": [
+        "sql",
+        "ddl",
+        "dml",
+        "pkh",
+        "pks",
+        "pkb",
+        "pck",
+        "pls",
+        "plb"
+    ],
+    "foldingStartMarker": "(?i)^\\s*(BEGIN|IF|LOOP)\\b",
+    "foldingStopMarker": "(?i)^\\s*(END)\\b",
+    "patterns": [
+        {
+            "name": "comment.block.plsql",
+            "begin": "/\\*",
+            "end": "\\*/"
+        },
+        {
+            "name": "comment.line.double-dash.plsql",
+            "match": "--.*$"
+        },
+        {
+            "name": "comment.line.sqlplus-rem.plsql",
+            "match": "(?i)^\\s*REM(?:\\s+.*)?$"
+        },
+        {
+            "name": "comment.line.sqlplus-prompt.plsql",
+            "match": "(?i)^\\s*PROMPT(?:\\s+.*)?$"
+        },
+        {
+            "name": "meta.declaration.create.plsql",
+            "match": "(?i)^\\s*(CREATE)(\\s+OR\\s+REPLACE)?\\b",
+            "captures": {
+                "1": { "name": "keyword.other.create.plsql" },
+                "2": { "name": "keyword.other.create.plsql" }
+            }
+        },
+        {
+            "name": "meta.declaration.package.plsql",
+            "match": "(?i)\\b(PACKAGE)(\\s+BODY)?\\s+(\\S+)",
+            "captures": {
+                "1": { "name": "keyword.other.package.plsql" },
+                "2": { "name": "keyword.other.package.plsql" },
+                "3": { "name": "entity.name.type.package.plsql" }
+            }
+        },
+        {
+            "name": "meta.declaration.type.plsql",
+            "match": "(?i)\\b(TYPE)\\s+\"([^\"]+)\"",
+            "captures": {
+                "1": { "name": "keyword.other.type.plsql" },
+                "2": { "name": "entity.name.type.plsql" }
+            }
+        },
+        {
+            "name": "meta.declaration.subprogram.plsql",
+            "match": "(?i)^\\s*(FUNCTION|PROCEDURE)\\s+\"?([A-Z0-9_$#]+)\"?",
+            "captures": {
+                "1": { "name": "keyword.other.subprogram.plsql" },
+                "2": { "name": "entity.name.function.plsql" }
+            }
+        },
+        {
+            "name": "keyword.operator.comparison.plsql",
+            "match": "[!<>:]?=|<>|<|>"
+        },
+        {
+            "name": "keyword.operator.arithmetic.plsql",
+            "match": "\\+|(?<!\\.)\\*|-|(?<!^)/|\\|\\|"
+        },
+        {
+            "name": "constant.language.plsql",
+            "match": "(?i)\\b(TRUE|FALSE|NULL)\\b|\\bIS\\s+(NOT\\s+)?NULL\\b"
+        },
+        {
+            "name": "constant.numeric.plsql",
+            "match": "\\b\\d+(\\.\\d+)?\\b"
+        },
+        {
+            "name": "keyword.control.plsql",
+            "match": "(?i)\\b(IF|ELSIF|ELSE|END\\s+IF|LOOP|END\\s+LOOP|FOR|WHILE|CASE|END\\s+CASE|CONTINUE|RETURN|GOTO)\\b"
+        },
+        {
+            "name": "keyword.other.logical.plsql",
+            "comment": "kept as keyword.other rather than keyword.operator so it stays visible in themes that don't color keyword.operator",
+            "match": "(?i)\\b(OR|AND|NOT|LIKE)\\b"
+        },
+        {
+            "name": "support.function.transaction.plsql",
+            "match": "(?i)%(ISOPEN|FOUND|NOTFOUND|ROWCOUNT)\\b|\\b(COMMIT|ROLLBACK|SAVEPOINT|SQLERRM)\\b"
+        },
+        {
+            "name": "variable.language.plsql",
+            "match": "(?i)\\b(SQL|SQLCODE)\\b"
+        },
+        {
+            "name": "support.function.builtin.string.plsql",
+            "match": "(?i)\\b(ASCII|ASCIISTR|CHR|COMPOSE|CONCAT|CONVERT|DECOMPOSE|DUMP|INITCAP|INSTR|INSTRB|INSTRC|INSTR2|INSTR4|UNISTR|LENGTH|LENGTHB|LENGTHC|LENGTH2|LENGTH4|LOWER|LPAD|LTRIM|NCHR|REPLACE|RPAD|RTRIM|SOUNDEX|SUBSTR|TRANSLATE|TRIM|UPPER|VSIZE)\\b"
+        },
+        {
+            "name": "support.function.builtin.date.plsql",
+            "match": "(?i)\\b(ADD_MONTHS|CURRENT_DATE|CURRENT_TIMESTAMP|DBTIMEZONE|LAST_DAY|LOCALTIMESTAMP|MONTHS_BETWEEN|NEW_TIME|NEXT_DAY|ROUND|SESSIONTIMEZONE|SYSDATE|TZ_OFFSET|SYSTIMESTAMP)\\b"
+        },
+        {
+            "name": "support.function.builtin.aggregate.plsql",
+            "match": "(?i)\\b(AVG|COUNT|SUM|MAX|MIN|MEDIAN|CORR|CORR_\\w+|COVAR_POP|COVAR_SAMP|CUME_DIST|DENSE_RANK|FIRST|GROUP_ID|GROUPING|GROUPING_ID|LAST|PERCENTILE_CONT|PERCENTILE_DISC|PERCENT_RANK|RANK|REGR_\\w+|ROW_NUMBER|STDDEV|STDDEV_POP|STDDEV_SAMP|VAR_POP|VAR_SAMP|VARIANCE)\\b"
+        },
+        {
+            "name": "support.function.builtin.general.plsql",
+            "match": "(?i)\\b(BFILENAME|CARDINALITY|COALESCE|DECODE|EMPTY_BLOB|EMPTY_CLOB|LAG|LEAD|LISTAGG|LNNVL|NANVL|NULLIF|NVL|NVL2|SYS_CONTEXT|SYS_GUID|SYS_TYPEID|SYS_CONNECT_BY_PATH|SYS_EXTRACT_UTC|UID|USERENV|ORA_HASH|STANDARD_HASH|POWERMULTISET)\\b|\\bCURRENT_USER\\b|\\bEXECUTE\\s+IMMEDIATE\\b|\\bALTER\\s+SESSION\\b|\\bBULK\\s+COLLECT\\b"
+        },
+        {
+            "name": "support.function.builtin.conversion.plsql",
+            "match": "(?i)\\b(BIN_TO_NUM|CAST|CHARTOROWID|FROM_TZ|HEXTORAW|NUMTODSINTERVAL|NUMTOYMINTERVAL|RAWTOHEX|RAWTONHEX|TO_BINARY_DOUBLE|TO_BINARY_FLOAT|TO_BLOB|TO_CHAR|TO_CLOB|TO_DATE|TO_DSINTERVAL|TO_LOB|TO_MULTI_BYTE|TO_NCHAR|TO_NCLOB|TO_NUMBER|TO_SINGLE_BYTE|TO_TIMESTAMP|TO_TIMESTAMP_TZ|TO_YMINTERVAL|SCN_TO_TIMESTAMP|TIMESTAMP_TO_SCN|ROWIDTOCHAR|ROWIDTONCHAR|CON_DBID_TO_ID|CON_GUID_TO_ID|CON_NAME_TO_ID|CON_UID_TO_ID)\\b"
+        },
+        {
+            "name": "support.function.builtin.math.plsql",
+            "match": "(?i)\\b(ABS|ACOS|ASIN|ATAN|ATAN2|BIT_AND|BIT_OR|BIT_XOR|CEIL|COS|COSH|EXP|EXTRACT|FLOOR|GREATEST|LEAST|LN|LOG|MOD|POWER|REMAINDER|SIGN|SIN|SINH|SQRT|TAN|TANH|TRUNC)\\b"
+        },
+        {
+            "name": "support.function.builtin.collection.plsql",
+            "match": "(?i)\\.(COUNT|DELETE|EXISTS|EXTEND|FIRST|LAST|LIMIT|NEXT|PRIOR|TRIM|REVERSE)\\b"
+        },
+        {
+            "name": "support.function.builtin.datamining.plsql",
+            "match": "(?i)\\b(CLUSTER_DETAILS|CLUSTER_DISTANCE|CLUSTER_ID|CLUSTER_PROBABILITY|CLUSTER_SET|FEATURE_DETAILS|FEATURE_ID|FEATURE_SET|FEATURE_VALUE|PREDICTION|PREDICTION_BOUNDS|PREDICTION_COST|PREDICTION_DETAILS|PREDICTION_PROBABILITY|PREDICTION_SET)\\b"
+        },
+        {
+            "name": "support.function.builtin.xml.plsql",
+            "match": "(?i)\\b(APPENDCHILDXML|DELETEXML|DEPTH|EXISTSNODE|EXTRACTVALUE|INSERTCHILDXML|INSERTCHILDXMLAFTER|INSERTCHILDXMLBEFORE|INSERTXMLBEFORE|SYS_DBURIGEN|SYS_XMLAGG|SYS_XMLGEN|UPDATEXML|XMLAGG|XMLCAST|XMLCDATA|XMLCOLATTVAL|XMLCOMMENT|XMLCONCAT|XMLDIFF|XMLELEMENT|XMLEXISTS|XMLFOREST|XMLISVALID|XMLPARSE|XMLPI|XMLQUERY|XMLROOT|XMLSEQUENCE|XMLSERIALIZE|XMLTABLE|XMLTRANSFORM)\\b"
+        },
+        {
+            "name": "keyword.other.pragma.plsql",
+            "match": "(?i)\\bPRAGMA\\s+(AUTONOMOUS_TRANSACTION|SERIALLY_REUSABLE|RESTRICT_REFERENCES|EXCEPTION_INIT|INLINE)\\b"
+        },
+        {
+            "name": "variable.parameter.plsql",
+            "comment": "highlights the common p_/pi_/po_/pio_ parameter naming convention used in many PL/SQL style guides",
+            "match": "(?i)\\bP(I|O|IO)?_[A-Z0-9_]+\\b"
+        },
+        {
+            "name": "variable.other.local.plsql",
+            "comment": "highlights the common l_ local-variable naming convention",
+            "match": "(?i)\\bL_[A-Z0-9_]+\\b"
+        },
+        {
+            "name": "variable.other.trigger-correlation.plsql",
+            "match": "(?i):(NEW|OLD)\\b"
+        },
+        {
+            "name": "keyword.other.hierarchical.plsql",
+            "match": "(?i)\\bCONNECT\\s+BY(\\s+NOCYCLE)?\\b|\\bCONNECT_BY_(ROOT|ISCYCLE)\\b|\\bSTART\\s+WITH\\b|\\b(PRIOR|LEVEL)\\b"
+        },
+        {
+            "name": "keyword.other.external-wrapper.plsql",
+            "match": "(?i)\\b(LANGUAGE|NAME|JAVA|C)\\b"
+        },
+        {
+            "name": "keyword.other.block.plsql",
+            "match": "(?i)\\b(DECLARE|BEGIN|END|EXCEPTION|WHEN|THEN|DETERMINISTIC|IN|OUT|NOCOPY|IS|AS|EXIT|OPEN|FETCH|INTO|CLOSE|SUBTYPE|TYPE|ROWTYPE|DEFAULT|EXCLUSIVE|MODE|LOCK|RECORD|INDEX\\s+BY|RESULT_CACHE|CONSTANT|COMMENT)\\b|\\.(NEXTVAL|CURRVAL)\\b"
+        },
+        {
+            "name": "keyword.other.ddl.plsql",
+            "match": "(?i)\\b(GRANT|REVOKE|ALTER|DROP|FORCE|ADD|CHECK|CONSTRAINT|REFERENCES|COLUMN|SEQUENCE|CACHE|TRIGGER|STORAGE|TABLESPACE|LOGGING)\\b|\\bPRIMARY\\s+KEY\\b|\\bFOREIGN\\s+KEY\\b|\\bUNIQUE(\\s+INDEX)?\\b|\\bINCREMENT\\s+BY\\b|\\b(MATERIALIZED\\s+)?VIEW\\b|\\bPCT(FREE|USED)\\b|\\b(INIT|MAX)TRANS\\b"
+        },
+        {
+            "name": "keyword.other.dml.plsql",
+            "match": "(?i)\\b(WITH|SELECT|FROM|WHERE|ROLLUP|CUBE|ON|ASC|DESC|UPDATE|SET|INSERT|INTO|VALUES|DELETE|DISTINCT|UNION|MINUS|INTERSECT|HAVING|LIMIT|TABLE|BETWEEN|LIKE|OF|ROW|BEFORE|AFTER|ALL|ANY|EXISTS|ROWNUM|CURSOR|RETURNING|OVER|MERGE|USING|MATCHED|PIVOT|UNPIVOT)\\b|\\bORDER(\\s+SIBLINGS)?\\s+BY\\b|\\bGROUP\\s+BY\\b|\\b(LEFT|RIGHT|CROSS|NATURAL)?\\s*(OUTER\\s+)?JOIN\\b|\\b(RANGE|ROWS)\\s+BETWEEN\\b|\\bNULLS\\s+(FIRST|LAST)\\b|\\bPARTITION\\s+BY\\b"
+        },
+        {
+            "name": "keyword.other.sqlplus.plsql",
+            "match": "(?i)\\b(DEFINE|EXEC)\\b|\\bWHENEVER\\s+SQLERROR\\b|\\bTIMING\\s+(START|STOP)\\b"
+        },
+        {
+            "name": "support.type.exception.plsql",
+            "match": "(?i)\\b(ACCESS_INTO_NULL|CASE_NOT_FOUND|COLLECTION_IS_NULL|CURSOR_ALREADY_OPEN|DUP_VAL_ON_INDEX|INVALID_CURSOR|INVALID_NUMBER|LOGIN_DENIED|NO_DATA_FOUND|NOT_LOGGED_ON|PROGRAM_ERROR|ROWTYPE_MISMATCH|SELF_IS_NULL|STORAGE_ERROR|SUBSCRIPT_BEYOND_COUNT|SUBSCRIPT_OUTSIDE_LIMIT|SYS_INVALID_ROWID|TIMEOUT_ON_RESOURCE|TOO_MANY_ROWS|VALUE_ERROR|ZERO_DIVIDE|OTHERS)\\b"
+        },
+        {
+            "name": "support.function.package-call.plsql",
+            "match": "(?i)\\b((DBMS|UTL|OWA|APEX)_\\w+)\\.(\\w+)\\b",
+            "captures": {
+                "1": { "name": "support.class.builtin.plsql" },
+                "3": { "name": "support.function.plsql" }
+            }
+        },
+        {
+            "name": "support.function.web-toolkit.plsql",
+            "match": "(?i)\\b(HTF|HTP)\\.(\\w+)\\b",
+            "captures": {
+                "1": { "name": "support.class.builtin.plsql" },
+                "2": { "name": "support.function.plsql" }
+            }
+        },
+        {
+            "name": "support.function.user-package-call.plsql",
+            "comment": "highlights the common *_PKG / PKG_* user package naming convention",
+            "match": "(?i)\\b(\\w+_PKG|PKG_\\w+)\\.(\\w+)\\b",
+            "captures": {
+                "1": { "name": "support.class.user-defined.plsql" },
+                "2": { "name": "support.function.user-defined.plsql" }
+            }
+        },
+        {
+            "name": "support.function.raise.plsql",
+            "match": "(?i)\\b(RAISE|RAISE_APPLICATION_ERROR)\\b"
+        },
+        {
+            "name": "string.quoted.single.plsql",
+            "begin": "'",
+            "end": "'"
+        },
+        {
+            "name": "string.quoted.double.plsql",
+            "begin": "\"",
+            "end": "\""
+        },
+        {
+            "name": "storage.type.plsql",
+            "match": "(?i)\\b(CHAR|VARCHAR|VARCHAR2|NCHAR|NVARCHAR2|BOOLEAN|DATE|XMLTYPE|BLOB|CLOB|NCLOB|BFILE|LONG|RAW|NUMBER|INTEGER|DECIMAL|SMALLINT|FLOAT|ROWID|UROWID|VARARRAY|NATURAL|NATURALN|POSITIVE|POSITIVEN|SIGNTYPE)\\b|\\bTIMESTAMP(\\s+WITH(\\s+LOCAL)?\\s+TIME\\s+ZONE)?\\b|\\bINTERVAL\\s+DAY(\\(\\d+\\))?\\s+TO\\s+SECOND(\\(\\d+\\))?\\b|\\bINTERVAL\\s+YEAR(\\(\\d+\\))?\\s+TO\\s+MONTH\\b|\\bLONG\\s+RAW\\b|\\bBINARY_(FLOAT|DOUBLE|INTEGER)\\b|\\bPLS_(FLOAT|DOUBLE|INTEGER)\\b|\\bSIMPLE_(FLOAT|DOUBLE|INTEGER)\\b"
+        }
+    ]
+}
