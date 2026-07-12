@@ -1,102 +1,126 @@
-# PL/SQL (Oracle) for Visual Studio Code
+# PLSQLjumper
 
-This extension adds support for the PL/SQL (Oracle) to Visual Studio Code.
+VS Code に Oracle PL/SQL のサポートを追加する拡張機能です。
 
-## Colorization
-Full syntax highlight for PL/SQL files (independently authored TextMate grammar, see [syntaxes/plsql.tmLanguage](syntaxes/plsql.tmLanguage))
+[`zabel-xyz/plsql-language`](https://github.com/zabel-xyz/plsql-language) をフォークし、
+シンタックスハイライト定義を独自に書き直すなど手を加えたものです（詳細は[CHANGELOG.md](CHANGELOG.md)を参照）。
 
-An advanced customization can be done by using an **extensionDependencies**, [follow this exemple](plsql-language-custom/xyz.plsql-language-custom-0.0.1)
+## インストール
 
-## Go to Symbol
-Navigate
-  - to procedures, functions
-  - to constants, variables, type, subtype, cursor (declared in spec/body part of a package)
+ビルド環境がないPCでも、`.vsix`ファイルから導入できます。
+手順は[INSTALL_ja.md](INSTALL_ja.md)を参照してください。
 
-![Image of Symbol](images/DocumentSymbol.gif)
+## 主な機能
 
-## Go to Definition
-Navigate to methods (procedures and functions) with some limitations :
-- Go to a symbol (see Go to Symbol) in the same file
-- Go to a symbol (see Go to Symbol) in another file whose name includes the package or method name.
-  <br />e.g.: *XXX_MyPackage.pkb or XXX_MyFunction.sql*
+### シンタックスハイライト
 
-![Image of Definition](images/Definition.gif)
+`.sql`, `.pks`, `.pkb` などPL/SQL関連ファイルの色分け表示。
+独自に作成したTextMate文法定義（[syntaxes/plsql.tmLanguage](syntaxes/plsql.tmLanguage)）を使用しています。
 
-## Define search paths
-Use the settings `plsql-language.searchPaths` to specify where to search.
-- null (default) search in all workspaces.
-- ${workspaceFolder}: limit search in current workspace
-- ${workspaceFolder: _name_}: limit search by name of workspace
-- ${workspaceFolder: _index_}: limit search by index of workspace
-- _path_: limit search in this folder
+**extensionDependencies** を使ったカスタマイズも可能です。
+[こちらの例](plsql-language-custom/xyz.plsql-language-custom-0.0.1)を参照してください。
 
-You can specify multiple locations by using an array.
-<br />e.g.: `["${workspaceFolder: pl}", "C:/Develop/MyProjects/Oracle"]`
+### Go to Symbol（シンボル一覧）
 
-## Documentation
-Generate detailed documentation automatically for procedures and functions.
-![Image of Documentation](images/Documentation.gif)
+以下の要素へジャンプできます。
+- プロシージャ、ファンクション
+- 定数、変数、型、サブタイプ、カーソル（パッケージのspec/body内で宣言されたもの）
 
-Use Ctrl+Space (like others snippets) when the caret is on an empty line,
-above a function or a procedure declaration, a 'special' snippet is generated.
-(with prefix __doc by default)
+### Go to Definition（定義へ移動）
 
-The default template is [here](snippets/pldoc.json).<br />
-(don't modify this file, it'll be overwritten with the update of the extension !)<br />
+プロシージャ・ファンクションの定義へジャンプできます（一部制限あり）。
+- 同一ファイル内のシンボル（Go to Symbol参照）へのジャンプ
+- ファイル名にパッケージ名またはメソッド名を含む別ファイル内のシンボルへのジャンプ
+  <br />例: *XXX_MyPackage.pkb* や *XXX_MyFunction.sql*
 
-        plsql-language.pldoc.path:   to define your own snippet and specify its location
-        plsql-language.pldoc.author: to define the author.
-        plsql-language.pldoc.enable: to disabled this feature
+### 検索パスの指定
 
-**To customize:**<br>
- - Create your own file pldoc.json.<br>
-   Don't change the default file because it'll be overwritten the next time you update this extension
- - Define the path (folder only) to your custom file by using the setting *plsql-language.pldoc.path*
+設定 `plsql-language.searchPaths` で検索対象を指定できます。
+- `null`（デフォルト）: すべてのワークスペースを検索
+- `${workspaceFolder}`: 現在のワークスペースのみに限定
+- `${workspaceFolder: 名前}`: ワークスペース名で限定
+- `${workspaceFolder: インデックス}`: ワークスペースのインデックスで限定
+- 任意のパス文字列: 指定フォルダのみに限定
 
-**Note**<br>
-If documentation begins with /** (double stars), it'll appear in Signature, Hover, Completion.
+配列で複数の場所を指定することも可能です。
+<br />例: `["${workspaceFolder: pl}", "C:/Develop/MyProjects/Oracle"]`
 
-## Completion
-There is intelliSense for package members (autocompletion from package files).
+### ドキュメント自動生成
 
-You can also define your own completion for tables/fields.
-An exemple is [here](snippets/plsql.completion.json).<br />
-(don't use this file, it'll be overwritten with the update of the extension !)<br />
+プロシージャ・ファンクションの詳細なドキュメントを自動生成します。
 
-        plsql-language.completion.path: to specify its location
+関数・プロシージャ宣言の直前の空行にカーソルを置き、Ctrl+Spaceを押すと
+（他のスニペットと同様に）専用のスニペットが生成されます（デフォルトのプレフィックスは `__doc`）。
 
-## Snippets
-Some snippets available
+デフォルトのテンプレートは[snippets/pldoc.json](snippets/pldoc.json)です。<br />
+（このファイルは拡張機能の更新時に上書きされるため、直接編集しないでください）<br />
 
-        plsql-language.snippets.enable: to disabled snippets defined in this extension
+- `plsql-language.pldoc.path`: 独自のスニペットファイルの配置場所を指定
+- `plsql-language.pldoc.author`: 著者名を定義
+- `plsql-language.pldoc.enable`: この機能を無効化
 
-## Note
-For this extension works with .sql files you must change your settings (user or workspace) like this:
+**カスタマイズ方法:**<br>
+- 独自の `pldoc.json` ファイルを作成する（デフォルトファイルは更新時に上書きされるため直接変更しないこと）
+- 設定 `plsql-language.pldoc.path` でファイルの配置場所（フォルダのみ）を指定する
 
-        "files.associations": {
-           	"*.sql": "plsql"
-        }
+**補足**<br>
+ドキュメントが `/**`（二重アスタリスク）で始まる場合、Signature／Hover／Completionにも表示されます。
 
-## Compile / Task
-You can compile a PLSQL package with sqlplus, create a task like this:
+### コード補完
 
-        {
-                "version": "2.0.0",
-                "tasks": [{
-                        "label": "sqlplus",
-                        // Run sqlplus
-                        "command": "sqlplus",
-                        // Alternative (see below)
-                        // "command": "run_sqlplus.bat",
+パッケージメンバーに対するIntelliSense（自動補完）に対応しています。
 
-                        "args": ["username/password@sid", "@\"${file}\""]
-                }]
-        }
+テーブルやフィールドに対する独自の補完候補を定義することもできます。
+例は[snippets/plsql.completion.json](snippets/plsql.completion.json)です。<br />
+（このファイルは拡張機能の更新時に上書きされるため、直接使用しないでください）<br />
 
-To force sqlplus to complete, it is better to use a batch file like this:
+- `plsql-language.completion.path`: 配置場所を指定
 
-        run_sqlplus.bat
-                echo exit | echo show errors | sqlplus %1 %2
+### スニペット
 
-This will run sqlplus, output any errors, and then exit cleanly back to VS Code.<br />
-Thanks to @mortenbra (issue [#5](https://github.com/zabel-xyz/plsql-language/issues/5))
+いくつかのスニペットを同梱しています。
+
+- `plsql-language.snippets.enable`: この拡張機能に含まれるスニペットを無効化
+
+## 補足設定
+
+`.sql`ファイルに対してこの拡張機能を有効にするには、設定（ユーザーまたはワークスペース）に
+以下を追加してください。
+
+```json
+"files.associations": {
+    "*.sql": "plsql"
+}
+```
+
+## コンパイル／タスク実行
+
+sqlplusでPL/SQLパッケージをコンパイルする場合、以下のようなタスクを作成できます。
+
+```json
+{
+    "version": "2.0.0",
+    "tasks": [{
+        "label": "sqlplus",
+        "command": "sqlplus",
+        "args": ["username/password@sid", "@\"${file}\""]
+    }]
+}
+```
+
+sqlplusを確実に終了させるには、以下のようなバッチファイルを使うと良いでしょう。
+
+```
+run_sqlplus.bat
+    echo exit | echo show errors | sqlplus %1 %2
+```
+
+これによりsqlplusが実行され、エラーが出力された後、VS Codeに正常に戻ります。
+
+## 開発
+
+コードを改修・拡張したい場合は[DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md)を参照してください。
+
+## ライセンス
+
+MIT License。詳細は[LICENSE](LICENSE)を参照してください。

@@ -15,7 +15,7 @@ GitHubのリポジトリページで **Code → Download ZIP** を押して zip 
 
 （`git`が使えるPCであれば `git clone` でも構いません）
 
-展開したフォルダの中に `release/plsqljumper-1.0.0.vsix` があることを確認します。
+展開したフォルダの中に `release/plsqljumper-1.0.1.vsix` があることを確認します。
 
 > ※ このファイルだけあれば導入できます。他のファイル（`main/`や`node_modules/`など）は
 > ビルド用のソースコードなので、使うだけであれば不要です。
@@ -32,18 +32,18 @@ GitHubのリポジトリページで **Code → Download ZIP** を押して zip 
 2. 左側のアイコンバーから「拡張機能」（四角が4つのアイコン、`Ctrl+Shift+X`）を開く
 3. 右上の「…」（その他の操作）メニューをクリック
 4. 「VSIXからのインストール...」（*Install from VSIX...*）を選択
-5. ダウンロードした `plsqljumper-1.0.0.vsix` を選択する
+5. ダウンロードした `plsqljumper-1.0.1.vsix` を選択する
 6. 「再読み込みが必要です」と出たらVS Codeを再起動する
 
 ### 方法B: ファイルをドラッグ＆ドロップする
 
-`plsqljumper-1.0.0.vsix` ファイルを、VS Codeのウィンドウ上に
+`plsqljumper-1.0.1.vsix` ファイルを、VS Codeのウィンドウ上に
 そのままドラッグ＆ドロップしてもインストールできます。
 
 ### 方法C: コマンドで入れる（VS Codeのコマンドが使える場合）
 
 ```bash
-code --install-extension plsqljumper-1.0.0.vsix
+code --install-extension plsqljumper-1.0.1.vsix
 ```
 
 ---
